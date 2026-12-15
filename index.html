@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ночная смена • Театр аниматроников</title>
+  <meta name="theme-color" content="#11112a">
+  <meta name="description" content="Играй в прятки с четырьмя аниматрониками. Переключай камеры театра, повторяй мелодии и собери артистов на концерт!">
+  <link rel="icon" href="art/bot1.webp">
+  <link rel="preload" href="art/room0.webp" as="image">
+  <link rel="preload" href="art/bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="night.css">
+  <script defer src="theater.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+   <symbol viewBox="0 0 24 24" id="sound"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+   <symbol viewBox="0 0 24 24" id="silent"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+   <symbol viewBox="0 0 24 24" id="pause"><rect x="5" y="4" width="5" height="16" rx="1.5" stroke="none" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" stroke="none" fill="currentColor"/></symbol>
+   <symbol viewBox="0 0 24 24" id="close"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+   <symbol viewBox="0 0 24 24" id="tick"><path d="m4 12 5 5L20 6" stroke-width="3.5"/></symbol>
+   <symbol viewBox="0 0 24 24" id="again"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7"/></symbol>
+   <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.2Q12 12.2 12 14M12 17v.2"/></symbol>
+   <symbol viewBox="0 0 24 24" id="bulb"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9.5 20h5M11 23h2M9 8q0-2 2.5-3"/></symbol>
+   <symbol viewBox="0 0 24 24" id="film"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></symbol>
+   <symbol viewBox="0 0 24 24" id="music"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="18" cy="14.5" rx="3" ry="2.5" fill="currentColor"/></symbol>
+   <symbol viewBox="0 0 24 24" id="moon"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.3 9 9 0 1 0 20.5 14.5" fill="currentColor"/></symbol>
+   <symbol viewBox="0 0 24 24" id="star"><path d="m12 2.7 2.9 5.85 6.5 1-4.7 4.56 1.1 6.45-5.8-3.04-5.8 3.04 1.1-6.45-4.7-4.56 6.5-1Z" fill="currentColor" stroke-width="2"/></symbol>
+   <symbol viewBox="0 0 24 24" id="heart"><path d="M12 21C9 18 2 13.5 2 8a5.6 5.6 0 0 1 10-3 5.6 5.6 0 0 1 10 3c0 5.5-7 10-10 13z" fill="currentColor" stroke-width="1"/></symbol>
+   <symbol viewBox="0 0 24 24" id="bolt"><path d="M14 2 4 14h7l-1 8 10-13h-7Z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<div id="sky" aria-hidden="true"></div>
+<main id="console">
+ <header>
+   <div class="brand">
+     <svg viewBox="0 0 76 72" class="mark" aria-hidden="true">
+       <defs><linearGradient id="sun" x1="0" x2=".46" y2="1"><stop stop-color="#fff194"/><stop offset="1" stop-color="#ffac29"/></linearGradient></defs>
+       <path d="M38 5C25 29 44 49 68 42A31 31 0 1 1 38 5" fill="url(#sun)" stroke="#ffdb6c" stroke-width="2"/>
+       <path d="M53 8l3.6 8.6 9.6 1-7.3 6.5 2.2 9.5-8.1-4.9-8.4 4.9 2.2-9.5-7.2-6.5 9.7-1z" fill="#ffef88" stroke="#fff1b1"/>
+       <path d="m67 1 2.3 5.6L75 9l-5.7 2.5L67 17l-2-5.5L59 9l6-2.4Z" fill="#ffe5ff" stroke="none"/>
+       <path d="M14 26a24 24 0 0 1 9-11" stroke="#fff5be" stroke-width="3.5"/>
+     </svg>
+     <h1>Ночная смена</h1>
+   </div>
+   <div id="nights"><span id="nightName">Ночь 1</span><div id="stars"></div></div>
+   <div class="system">
+    <button class="knob" id="helpBtn" aria-label="Как играть" title="Как играть"><svg><use href="#help"/></svg><span>Как играть</span></button>
+    <button class="knob circle" id="volume" aria-label="Выключить звук" title="Выключить звук"><svg><use href="#sound"/></svg></button>
+    <button class="knob circle" id="pauseBtn" aria-label="Пауза" title="Пауза"><svg><use href="#pause"/></svg></button>
+   </div>
+ </header>
+ <div class="game">
+   <section id="monitor" aria-label="Камера театра">
+    <div id="screen">
+      <div id="scene">
+        <img id="picture" alt="" src="art/room0.webp" draggable="false">
+        <div id="actors"></div>
+        <div id="torch"></div>
+      </div>
+      <div class="glass" aria-hidden="true"></div>
+      <div id="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="overlay">
+        <div id="live"><i></i><span id="camCode">КАМ 01</span></div>
+        <div id="clock">00:00</div>
+      </div>
+      <div id="response" role="status" hidden></div>
+      <div id="confetti" aria-hidden="true"></div>
+      <div id="panel" hidden></div>
+    </div>
+   </section>
+   <aside>
+    <div id="quest" aria-live="polite">
+      <div id="faceBox"><div id="portrait"></div><i class="spark k1"></i><i class="spark k2"></i><i class="spark k3"></i></div>
+      <div class="copy"><h2 id="goal">Найди Руди</h2><p id="tip">Нажми на робота, как на картинке.</p></div>
+      <button id="hint" class="gold"><svg><use href="#bulb"/></svg><span>Подсказка</span></button>
+    </div>
+    <div id="progress"><div id="score">Найдено <strong>0 из 4</strong></div><div id="collection"></div></div>
+   </aside>
+   <nav id="cameras" aria-label="Камеры театра"></nav>
+ </div>
+ <noscript>Чтобы поиграть, включите JavaScript в браузере.</noscript>
+</main>
+<dialog id="dialog" aria-labelledby="modalName">
+  <button class="knob circle" id="exit" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  <h2 id="modalName"></h2>
+  <div id="modalText"></div>
+</dialog>
+</body></html>
