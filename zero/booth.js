@@ -4,15 +4,15 @@ const $=id=>document.getElementById(id),N=window.Night,S=window.soundtrack,T=win
 const fmt=n=>String(n).padStart(2,'0'),ic=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>';
 const dlg=$('dialog'),root=$('game'),key='static.nights.v1',tools=[],cams=[],pad=[];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let prefs={done:0,sound:true,scares:!reduced,motion:!reduced,ends:[]},saved=true;
+let prefs={done:0,sound:true,motion:!reduced,ends:[]},saved=true;
 try{
  const raw=JSON.parse(localStorage.getItem(key)||'{}');
  if(Number.isInteger(raw.done))prefs.done=Math.max(0,Math.min(12,raw.done));
- for(const k of ['sound','scares','motion'])if(typeof raw[k]==='boolean')prefs[k]=raw[k];
+ for(const k of ['sound','motion'])if(typeof raw[k]==='boolean')prefs[k]=raw[k];
  if(Array.isArray(raw.ends))prefs.ends=raw.ends.filter(e=>e===0||e===1);
 }catch{saved=false}
 let intercept=-1;
-let selected=Math.min(prefs.done+1,12),g=null,paused=false,modalMode='',last=0,lastPose='',lastStrike='',lastCode='',lastHint='';
+let selected=Math.min(prefs.done+1,12),g=null,paused=false,modalMode='',last=0,lastPose='',lastCode='',lastHint='';
 function save(){try{localStorage.setItem(key,JSON.stringify(prefs));saved=true}catch{saved=false}}
 function text(id,v){if($(id).textContent!==v)$(id).textContent=v}
 function gauge(id,f){$(id).querySelector('i').style.transform='scaleX('+Math.min(1,Math.max(0,f))+')'}
@@ -52,7 +52,7 @@ function menu(n=selected){
 }
 function start(n){
  if(n<1||n>Math.min(12,prefs.done+1))return;
- dismiss();selected=n;intercept=-1;g=N.start(n);paused=false;lastPose=lastStrike=lastCode=lastHint='';
+ dismiss();selected=n;intercept=-1;g=N.start(n);paused=false;lastPose=lastCode=lastHint='';
  $('menu').hidden=true;root.hidden=false;
  text('nightLabel','Ночь '+fmt(n));text('missionName',T[n-1][0]);
  $('room').src='pizza/view0.webp';$('view').classList.remove('switch');
@@ -82,7 +82,7 @@ function help(){
  const row=(icon,title,desc)=>'<div class="inline">'+ic(icon)+'<span><strong>'+title+'</strong> '+desc+'</span></div>';
  openPanel('help','Пост охраны','Как играть',
  '<p>Продержись до 06:00. Нажми на камеру с красной точкой и выбери действие до конца отсчёта. Каждый пропущенный робот отнимает одну линию связи.</p>'+
- row('sun','Бонни','боится вспышки. Фокси сначала перебежит на другую камеру. Найди его снова и дай вспышку.')+
+ row('sun','Бонни','отступает от вспышки. Фокси сначала перебежит на другую камеру. Найди его снова и дай вспышку.')+
  row('bait','Фредди','уходит на звук приманки.')+
  row('silent','Чика','отступит, если включить тишину и не менять камеру 1,65 секунды.')+
  row('bolt','Зарядка','вернёт до 54% энергии. Пока она идёт, защита недоступна. С 02:00 до 03:00 ищи кассету на камере. Она даёт ещё 35%.')+
@@ -92,10 +92,10 @@ function help(){
 }
 function options(){
  const toggle=(id,label)=>'<label class="opts">'+label+'<input type="checkbox" id="'+id+'" '+(prefs[id]?'checked':'')+'></label>';
- openPanel('options','12+   /   Параметры','Настройки','<p>В игре есть тревожные звуки и внезапные появления аниматроников. Громкость лучше сначала убавить.</p>'+
- toggle('sound','Звук')+toggle('scares','Скримеры')+toggle('motion','Анимация и помехи')+
+ openPanel('options','12+   /   Параметры','Настройки','<p>Шаги и звонки подсказывают, что происходит в пиццерии. Все подсказки есть и на экране.</p>'+
+ toggle('sound','Звук')+toggle('motion','Анимация и помехи')+
  '<p>'+(saved?'Прогресс сохраняется в этом браузере.':'Браузер блокирует сохранение. Прогресс доступен только на этой странице.')+'</p>'+button('apply','Готово',true));
- for(const k of ['sound','scares','motion'])$(k).onchange=e=>{prefs[k]=e.target.checked;save();audioIcons()};
+ for(const k of ['sound','motion'])$(k).onchange=e=>{prefs[k]=e.target.checked;save();audioIcons()};
  $('apply').onclick=resume
 }
 function archive(){
@@ -117,7 +117,7 @@ function pause(){
 }
 function finish(){
  const n=g.level,won=g.phase==='won';
- const stat='<p>Отражено атак · '+g.hits+(g.puzzles?' &nbsp; Кодов · '+g.solved+'/'+g.puzzles:'')+'</p>';
+ const stat='<p>Возвращений на сцену · '+g.hits+(g.puzzles?' &nbsp; Кодов · '+g.solved+'/'+g.puzzles:'')+'</p>';
  if(!won){
   openPanel('lost','Ночь '+fmt(n)+'   /   '+$('clock').textContent,'Связь потеряна','<p>'+g.danger.why+'</p>'+stat+button('retry','Попробовать снова',true)+button('leave','В меню'),false);
   $('retry').onclick=()=>start(n);$('leave').onclick=()=>menu();return;
@@ -125,7 +125,7 @@ function finish(){
  prefs.done=Math.max(prefs.done,n);save();
  const record='<p>'+T[n-1][2]+'</p>'+stat+(!saved?'<p>Прогресс не сохранится при закрытии страницы.</p>':'');
  if(n===12){
-    openPanel('choice','Последняя кассета  /  06:00','Что останется?',record+button('wipe','Стереть плёнку',true)+button('send','Передать запись'),false);
+    openPanel('choice','Последняя кассета  /  06:00','Куда передать песню?',record+button('wipe','Включить по радио',true)+button('send','В первую ночь'),false);
     $('wipe').onclick=()=>ending(0);$('send').onclick=()=>ending(1);return;
  }
  openPanel('win','06:00   /   Кассета '+fmt(n),'Ночь пройдена',record+
@@ -178,22 +178,22 @@ function speak(title,tip,alert=false){
  lastHint=key;text('subject',title);text('hint',tip);$('subject').classList.toggle('alert',alert)
 }
 function explain(e,tape){
- if(g.phase==='scare')return speak('Обрыв сигнала',g.danger.why,true);
+ if(g.phase==='scare')return speak('Помехи на линии',g.danger.why,true);
  if(g.phase==='jam')return speak('Ноль в эфире',g.puzzle.look>0?'Запомни цифры и направление стрелки. После сигнала введи код.':'Нажми цифры под кодом. Время в зале остановлено.',true);
  if(g.charge>0)return speak('Зарядка · '+g.charge.toFixed(1)+' с','Защита недоступна. Следи за камерами.');
  if(g.quiet>0)return speak('Тишина · '+g.quiet.toFixed(1)+' с','Останься на этой камере.');
  if(g.until>g.time)return speak(g.notice,e?'Следи за отсчётом на камере.':g.awake.length?'Проверь остальные камеры.':'Следи за камерами.');
  if(e){
-    const s=e.leap?'Фокси сейчас сменит камеру. Следи за красной точкой.':g.energy<N.costs[N.match[e.id]]?'Не хватает энергии. Срочно включи зарядку!':g.level<5?
-      ['Включи вспышку, пока он не подошёл!','Включи звуковую приманку.','Включи тишину и не меняй камеру.','Теперь вспышка!'][e.id]:'Выбери защиту до конца отсчёта.';
-    return speak(N.names[e.id]+' рядом',s,true)
+    const s=e.leap?'Фокси сейчас сменит камеру. Следи за красной точкой.':g.energy<N.costs[N.match[e.id]]?'Мало энергии. Включи зарядку.':g.level<5?
+      ['Включи вспышку, чтобы вернуть Бонни на сцену.','Включи звуковую приманку.','Включи тишину и не меняй камеру.','Теперь вспышка!'][e.id]:'Выбери действие до конца отсчёта.';
+    return speak(N.names[e.id]+' в кадре',s,true)
  }
  if(g.awake.length){
    const t=g.awake.slice().sort((a,b)=>a.end-b.end)[0];
    if(t.masked)return speak('Датчик не отвечает','Найди камеру с помехами.',true);
-   return speak('Движение · '+fmt(t.cam+1),'Открой камеру «'+N.rooms[t.cam]+'».'+(g.awake.length>1?' В здании ещё кто-то есть.':''),true)
+   return speak('Движение · '+fmt(t.cam+1),'Открой камеру «'+N.rooms[t.cam]+'».'+(g.awake.length>1?' Движение на нескольких камерах.':''),true)
  }
- if(tape)return speak('Сигнал кассеты','Забери запись на камере '+fmt(g.tapeCam+1)+' до 03:00. Она восстановит часть заряда.');
+ if(tape)return speak('Запись в эфире','Забери запись на камере '+fmt(g.tapeCam+1)+' до 03:00. Она восстановит часть заряда.');
  if(g.energy<32)return speak('Мало энергии','Сейчас тихо. Включи зарядку.');
  if(g.time<13)return speak('До рассвета',T[selected-1][3]);
  return speak('Эфир чист',g.time>g.duration*.86?'Почти утро. Держи линию до 06:00.':'Следи за камерами до 06:00. Если загорится красная точка, проверь эту комнату.')
@@ -209,15 +209,10 @@ function renderJam(){
    text('digits',look?p.code.join(''):p.answer.slice(0,p.pos).join('')+'·'.repeat(p.code.length-p.pos));
    for(const b of pad)b.disabled=look;
  }
- gauge('jam',look?p.look/(g.level===4?4.8:g.level>=10?2.95:3.55):p.left/(g.level>=10?6.6:8.6))
+ gauge('jam',look?p.look/p.showFor:p.left/p.inputFor)
 }
 function renderStrike(){
- const id=g.danger.id,key=g.misses+'-'+prefs.scares;
- if(lastStrike===key)return;
- lastStrike=key;
- const s=$('strike');s.className=prefs.scares?'near':'discreet';
- s.style.backgroundImage=prefs.scares&&id===4?'url(zero/owl.webp)':'none';
- s.innerHTML=(prefs.scares&&id!==4?window.spectre(id):'')+'<b>Линия потеряна</b>';
+ text('lostInfo',g.lives?'Связь восстанавливается…':'Запись прервана');
 }
 function draw(){
  const focus=N.here(g),jam=g.phase==='jam',strike=g.phase==='scare',live=g.phase==='play';
@@ -246,11 +241,11 @@ function draw(){
  if(focus){
    const f=Math.max(0,(focus.end-g.time)/focus.span),progress=1-f;
    const box=$('actor').style;
-   box.setProperty('--x',(50+focus.side*(17-13*progress))+'%');
-   box.setProperty('--y',(12-progress*35)+'%');
-   box.setProperty('--h',(91+progress*144)+'%');
-   box.setProperty('--angle',(focus.side*(2+progress*5))+'deg');
-   if(!prefs.motion){box.setProperty('--y','5%');box.setProperty('--h','132%');box.setProperty('--x','50%');box.setProperty('--angle','0deg')}
+   box.setProperty('--x',(50+focus.side*(16-8*progress))+'%');
+   box.setProperty('--y',(12-progress*10)+'%');
+   box.setProperty('--h',(86+progress*46)+'%');
+   box.setProperty('--angle',(focus.side*(1+progress*2))+'deg');
+   if(!prefs.motion){box.setProperty('--y','5%');box.setProperty('--h','104%');box.setProperty('--x','50%');box.setProperty('--angle','0deg')}
    text('foe',N.names[focus.id]);text('left',Math.max(0,focus.end-g.time).toFixed(1)+' с');gauge('warning',f)
  }
  $('surge').className=g.quiet?'quiet':!prefs.motion?'':g.flash?'light':g.wave?'wave':'';
@@ -265,11 +260,11 @@ function draw(){
  });
  tools.forEach((b,i)=>{
    b.disabled=!live||g.charge>0||g.quiet>0||g.lock>0||(i===3&&g.energy>95);
-   b.classList.toggle('chosen',!!(live&&focus&&!focus.leap&&g.level<4&&i===N.match[focus.id]))
+   b.classList.toggle('chosen',!!(live&&focus&&!focus.leap&&g.level<5&&i===N.match[focus.id]))
  });
  explain(focus,tape);
  for(const ev of g.events.splice(0)){
-    if(ev==='attack'&&!prefs.scares)S.play('error');else S.play(ev)
+    S.play(ev)
  }
  if(g.phase==='lost'||g.phase==='won')finish();
 }

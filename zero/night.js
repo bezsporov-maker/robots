@@ -32,7 +32,7 @@ function wake(g,burst=false){
  const id=pick(pool,g.rng);g.deck=g.deck.filter(i=>i!==id);
  const options=spares(g).filter(i=>i!==g.feed);
  const cam=pick(options.length?options:spares(g),g.rng);
- const span=g.window+(id===2?1.5:0)+(id===3?1:0)+(burst?1:0);
+ const span=g.window+1+(id===2?1.5:0)+(id===3?1:0)+(burst?1:0);
  g.count++;
  g.awake.push({id,cam,span,end:g.time+span,leap:id===3?Infinity:0,side:g.rng()<.5?-1:1,serial:g.count,
    masked:g.level>=9&&g.count%3===0,seen:false});
@@ -47,11 +47,11 @@ function fail(g,id,why){
  g.awake=g.awake.filter(e=>e.id!==id);
  for(const e of g.awake)e.end=Math.max(e.end,g.time+4);
  g.next=Math.max(g.next,g.time+2.6);g.energy=Math.min(100,g.energy+16);g.until=0;
- log(g,'attack');
+ log(g,'drop');
 }
 function stop(g,e){
  g.awake=g.awake.filter(t=>t!==e);g.hits++;g.quiet=0;
- tip(g,names[e.id]+' отступает.',1.2);log(g,'clear');
+ tip(g,names[e.id]+' снова на сцене.',1.2);log(g,'clear');
 }
 function select(g,i){
  if(g.phase!=='play'||i<0||i>3||i===g.feed)return;
@@ -78,7 +78,7 @@ function use(g,i){
  g.energy-=costs[i];
  if(match[e.id]!==i){
    e.end-=g.level>5?2.4:1.75;g.lock=.82;
-   tip(g,'Не сработало! '+names[e.id]+' ближе.',1.2);log(g,'error');return;
+   tip(g,'Не сработало! '+names[e.id]+' всё ещё в кадре.',1.2);log(g,'error');return;
  }
  g.until=0;
  if(i===2){g.quiet=1.65;log(g,'mute');return}
@@ -93,7 +93,8 @@ function jam(g){
  const code=Array.from({length:g.length},()=>Math.floor(g.rng()*4)+1);
  const inverse=g.level>=8&&(g.radio%2===0||g.level===12);
  g.radio++;g.phase='jam';
- g.puzzle={code,inverse,answer:inverse?code.slice().reverse():code,pos:0,look:g.level===4?4.8:g.level>=10?2.95:3.55,left:g.level>=10?6.6:8.6};
+ const showFor=g.level===4?5.3:g.level>=10?3.5:4.05,inputFor=g.level>=10?7.6:9.6;
+ g.puzzle={code,inverse,answer:inverse?code.slice().reverse():code,pos:0,showFor,inputFor,look:showFor,left:inputFor};
  log(g,'radio');
 }
 function key(g,n){
@@ -127,7 +128,7 @@ function tick(g,dt){
  if(g.radio<g.puzzles&&g.time>=g.duration*(g.radio+1)/(g.puzzles+1)){jam(g);return}
  for(const e of g.awake){
    if(e.end<=g.time){
-     fail(g,e.id,['Бонни боится вспышки.','Фредди идёт на звук приманки.','Включи тишину и оставайся с Чикой.','После рывка Фокси включи вспышку.'][e.id]);return;
+     fail(g,e.id,['Бонни отступает от вспышки.','Фредди идёт на звук приманки.','Включи тишину и оставайся с Чикой.','После рывка Фокси включи вспышку.'][e.id]);return;
    }
    if(e.leap&&e.leap<=g.time){
       e.cam=pick(spares(g),g.rng);e.leap=0;e.end=Math.max(e.end,g.time+3);

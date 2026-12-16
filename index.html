@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05090a">
-<meta name="description" content="В пустой пиццерии снова звонит телефон. Двенадцать ночей, четыре камеры и один пропавший голос. Атмосферный хоррор 12+.">
-<title>Мёртвый эфир • Ночная пиццерия 12+</title>
-<link rel="icon" href="zero/mark.svg" type="image/svg+xml">
-<link rel="preload" href="zero/owl.webp" as="image">
+<meta name="description" content="Ночной сигнал. В пиццерии ловят радиопередачу из будущего. Разгадай тайну Совы за 12 ночей. Мистическое приключение 12+.">
+<title>Ночной сигнал • Ночная пиццерия 12+</title>
+<link rel="icon" href="zero/mark.svg?v=4" type="image/svg+xml">
+<link rel="preload" href="zero/owl.webp?v=4" as="image">
 <link rel="preload" href="zero/title.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="zero/screen.css">
-<script defer src="zero/tapes.js"></script>
-<script defer src="zero/spectre.js"></script>
-<script defer src="zero/night.js"></script>
-<script defer src="zero/audio.js"></script>
-<script defer src="zero/booth.js"></script>
+<link rel="stylesheet" href="zero/screen.css?v=4">
+<script defer src="zero/tapes.js?v=4"></script>
+<script defer src="zero/spectre.js?v=4"></script>
+<script defer src="zero/night.js?v=4"></script>
+<script defer src="zero/audio.js?v=4"></script>
+<script defer src="zero/booth.js?v=4"></script>
 </head>
 <body>
 <svg id="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,7 +46,7 @@
   <div class="poster" aria-hidden="true"></div>
   <div class="menuWrap">
     <header>
-      <div class="brand"><img src="zero/mark.svg" alt=""><span>Ночная пиццерия</span><b>12+</b></div>
+      <div class="brand"><img src="zero/mark.svg?v=4" alt=""><span>Ночная пиццерия</span><b>12+</b></div>
       <div class="row">
         <button id="library" class="plain" aria-label="Архив"><svg><use href="#archive"/></svg><span>Архив</span><b id="found">0/12</b></button>
         <button class="sound small"></button>
@@ -54,7 +54,7 @@
       </div>
     </header>
     <section id="cover">
-      <h1>Мёртвый<span>эфир <svg viewBox="0 0 300 94" preserveAspectRatio="none" id="pulse" aria-hidden="true"></svg></span></h1>
+      <h1>Ночной<span>сигнал <svg viewBox="0 0 300 94" preserveAspectRatio="none" id="pulse" aria-hidden="true"></svg></span></h1>
       <div id="chapter"><b id="nightNo"></b><i></i><strong id="chapterTitle"></strong></div>
       <p id="prologue"></p>
       <div class="buttons">
@@ -71,7 +71,7 @@
 <main id="game" hidden>
  <div id="station">
   <header>
-    <div class="brand"><img src="zero/mark.svg" alt=""><span id="nightLabel"></span><span id="missionName"></span></div>
+    <div class="brand"><img src="zero/mark.svg?v=4" alt=""><span id="nightLabel"></span><span id="missionName"></span></div>
     <div class="row">
       <div id="clock">00:00</div>
       <button id="guide" title="Как играть" aria-label="Как играть" class="small"><svg><use href="#book"/></svg></button>
@@ -101,7 +101,7 @@
           <div id="pad" aria-label="Ввод кода"></div>
         </div>
       </div>
-      <div id="strike" hidden></div>
+      <div id="strike" hidden><div class="drop"><svg aria-hidden="true"><use href="#bait"/></svg><b>Помехи на линии</b><span id="lostInfo"></span></div></div>
     </section>
     <nav id="feeds" aria-label="Камеры"></nav>
     <aside>
