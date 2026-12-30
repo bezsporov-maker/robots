@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#130c28">
+<title>Тёмный эфир 3D · Ночная пиццерия</title>
+<link rel="icon" href="../pizza/slice.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pizza" viewBox="0 0 42 42"><path fill="#ffc632" stroke="#31102a" stroke-linejoin="round" stroke-width="3" d="M5 10 16 39Q17 41 19 39L39 13Q25-1 5 10Z"/><path d="M6 9Q22 1 37 13" stroke="#ed622a" stroke-linecap="round" stroke-width="8"/><path d="M6 7Q22 0 37 11" stroke="#ffaf47" stroke-linecap="round" stroke-width="4"/><g fill="#e33338"><circle cx="15" cy="16" r="4"/><circle cx="27" cy="18" r="3.5"/><circle cx="18" cy="27" r="3.5"/></g></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3v.1"/></symbol>
+<symbol id="wardrobe" viewBox="0 0 24 24"><path d="m8 3-6 4 2 5 3-1v10h10V11l3 1 2-5-6-4a4 4 0 0 1-8 0Z"/></symbol>
+<symbol id="levels" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8.7" height="8.7" rx="1.8"/><rect x="13.3" y="2" width="8.7" height="8.7" rx="1.8"/><rect x="2" y="13.3" width="8.7" height="8.7" rx="1.8"/><rect x="13.3" y="13.3" width="8.7" height="8.7" rx="1.8"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="2.9" d="M5 3.8 20 12 5 20.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 10-12h-8Z"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M12 17V3M5 10l7-7 7 7M4 21h16" stroke-width="3"/></symbol>
+<symbol id="hide" viewBox="0 0 24 24"><path d="M4 22V2h16v20ZM9 6h6M9 9h6m1 4v3"/></symbol>
+<symbol id="dir" viewBox="0 0 24 24"><path d="m12 2 9 19-9-5-9 5Z" fill="currentColor"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22 3 13C-4 5 7-2 12 5 17-2 28 5 21 13Z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="4"/></symbol>
+</defs></svg>
+<main id="root">
+<canvas id="scene" aria-label="Объёмный зал ночной пиццерии"></canvas>
+<div id="vignette"></div>
+<section id="home">
+ <div class="brand"><svg><use href="#pizza"/></svg>Ночная пиццерия</div>
+ <div class="launch">
+  <h1 aria-label="Тёмный эфир"><svg id="title" viewBox="-16 -6 481 264" aria-hidden="true">
+   <defs>
+   <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#d5ddff"/></linearGradient>
+   <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff75b"/><stop offset=".42" stop-color="#ffdf29"/><stop offset="1" stop-color="#ff9214"/></linearGradient>
+   <path id="line1" fill-rule="evenodd" d="M0 26H65V47H44V105H20V47H0Z M72 26H130V45H95V56H124V74H95V86H130V105H72Z M79 3H97V20H79Z M105 3H123V20H105Z M138 105V26H162L179 58L196 26H219V105H196V64L182 90H175L161 64V105Z M228 26H251V54H274V26H297V105H274V76H251V105H228Z M306 26H328V50H344L359 63V92L345 105H306Z M328 69V86H338L341 83V72L338 69Z M365 26H386V105H365Z M395 26H416V68L441 26H461V105H440V62L415 105H395Z M406 1H420L423 7H433L436 1H450L447 14L438 20H418L409 14Z"/>
+   <path id="line2" fill-rule="evenodd" d="M30 127H89L108 145V216L89 235H30V207H72L77 202V192H40V169H77V159L72 154H30Z M161 124H194V135H214L236 156V204L215 224H194V238H161V224H140L119 204V156L139 135H161Z M161 160H153L149 165V194L154 199H161Z M194 160V199H201L206 194V165L201 160Z M246 127H277V183L310 127H341V235H310V180L277 235H246Z M353 127H422L439 144V188L422 205H385V235H353Z M385 154V179H404L409 174V159L404 154Z"/>
+   </defs>
+   <g stroke-linejoin="round" stroke="#100b26" stroke-width="15">
+    <use href="#line1" y="9"/><use href="#line1"/><use href="#line2" y="10"/><use href="#line2"/>
+   </g>
+   <g stroke-linejoin="round" stroke-width="4">
+    <use href="#line1" y="7" stroke="#7655c2" fill="#7655c2"/><use href="#line2" y="8" fill="#df4228" stroke="#df4228"/>
+   </g>
+   <use href="#line1" fill="url(#top)"/><use href="#line2" fill="url(#base)"/>
+   <path d="M9 143 -10 181H4L-4 211 26 166H11L23 143Z" fill="#ff4166" stroke="#1b092b" stroke-width="6" paint-order="stroke"/>
+  </svg></h1>
+  <div class="selected"><b id="chosen">Ночь 01</b><span id="nightName">Чужой голос</span></div>
+  <button id="start" class="go"><svg class="icon"><use href="#play"/></svg>Играть</button>
+  <div class="row"><button id="nights"><svg class="icon"><use href="#levels"/></svg>Ночи</button><button id="looks"><svg class="icon"><use href="#wardrobe"/></svg>Аватар</button><button aria-label="Как играть" id="helpBtn"><svg class="icon"><use href="#help"/></svg></button></div>
+ </div>
+ <footer><span>12+</span><a href="../night/">Версия с камерами</a></footer>
+</section>
+<div id="controls"><button aria-label="Звук" id="volumeBtn"><svg class="icon"><use href="#volume"/></svg></button><button aria-label="На весь экран" id="expandBtn"><svg class="icon"><use href="#expand"/></svg></button><button id="pauseBtn" aria-label="Пауза" hidden><svg class="icon"><use href="#pause"/></svg></button></div>
+<section id="hud" hidden>
+ <div class="stats"><div><b id="number"></b><span id="lives"></span></div><strong id="objective"></strong><small id="timer"></small></div>
+ <div id="target"><svg class="icon"><use href="#dir"/></svg><b></b></div>
+ <canvas id="map" width="300" height="300" aria-label="Карта пиццерии"></canvas>
+ <div id="message" aria-live="polite"></div><div id="alarm"></div>
+ <div id="pad"><div></div></div>
+ <div class="actions">
+  <button id="shelterBtn" hidden><svg class="icon"><use href="#hide"/></svg><span>Спрятаться</span><kbd>E</kbd></button>
+  <button id="flareBtn" aria-label="Вспышка"><svg class="icon"><use href="#bolt"/></svg><span></span><kbd>F</kbd></button>
+  <button id="jumpBtn" aria-label="Прыжок"><svg class="icon"><use href="#jump"/></svg><kbd>Пробел</kbd></button>
+ </div>
+ <div class="desktopHints"><b>WASD</b> ходить <b>Shift</b> бег <b>Мышь</b> зажми и поверни <b>C</b> к цели</div>
+</section>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="modalHeading" id="panel"></section></div>
+</main>
+<script src="../night/zero/audio.js"></script><script src="../night/zero/tapes.js"></script>
+<script src="render.js"></script><script src="cast.js"></script><script src="cover.js"></script><script src="world.js"></script><script src="game.js"></script><script src="ui.js"></script>
+</body></html>
